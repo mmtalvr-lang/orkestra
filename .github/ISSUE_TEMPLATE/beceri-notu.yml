@@ -1,0 +1,29 @@
+name: Beceri notu / Skill note
+description: Bir becerinin herkesin bilmesi gereken tuzağı
+title: "Not: "
+labels: ["beceri-notu"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu form herkese açıktır / This form is public.** Kişi, müşteri, dosya adı, klasör yolu, e-posta ya da anahtar yazma. Do not include personal data."
+  - type: textarea
+    id: beceri
+    attributes:
+      label: Beceri / Skill
+      description: Adı ve kaynağı
+    validations:
+      required: true
+  - type: textarea
+    id: tuzak
+    attributes:
+      label: Tuzak / Pitfall
+      description: Ne gördün, nasıl denedin?
+    validations:
+      required: true
+  - type: checkboxes
+    id: gizlilik
+    attributes:
+      label: Gizlilik / Privacy
+      options:
+        - label: Kişisel bilgi yazmadım / No personal data included
+          required: true

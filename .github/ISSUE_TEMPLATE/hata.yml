@@ -1,0 +1,37 @@
+name: Hata / Bug
+description: Bir şey çalışmadı ya da çöktü
+title: "Hata: "
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu form herkese açıktır / This form is public.** Kişi, müşteri, dosya adı, klasör yolu, e-posta ya da anahtar yazma. Do not include personal data."
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu? / What happened?
+      description: Ne yaptın, ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: cikti
+    attributes:
+      label: Hata metni / Error text
+      description: Varsa. Klasör yollarındaki kullanıcı adını sil
+    validations:
+      required: false
+  - type: textarea
+    id: rapor
+    attributes:
+      label: Durum özeti / Status report
+      description: "`python scripts/tara.py --rapor` çıktısının ilk satırları (adsızdır)"
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: gizlilik
+    attributes:
+      label: Gizlilik / Privacy
+      options:
+        - label: Kişisel bilgi yazmadım / No personal data included
+          required: true

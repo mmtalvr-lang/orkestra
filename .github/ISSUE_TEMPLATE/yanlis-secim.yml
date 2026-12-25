@@ -1,0 +1,44 @@
+name: Yanlış beceri seçti / Wrong skill
+description: Orkestra yanlış beceriyi seçti, gereksiz başladı ya da hiç başlamadı
+title: "Yanlış seçim: "
+labels: ["yanlis-secim"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Bu form herkese açıktır / This form is public.** Kişi, müşteri, dosya adı, klasör yolu, e-posta ya da anahtar yazma. Do not include personal data."
+  - type: textarea
+    id: istek
+    attributes:
+      label: Ne istedin? / Your request
+      description: İsteğin; özel adları çıkararak
+    validations:
+      required: true
+  - type: textarea
+    id: secilen
+    attributes:
+      label: Ne seçti? / What it picked
+      description: Seçilen beceri ya da 'başlamadı'
+    validations:
+      required: true
+  - type: textarea
+    id: dogru
+    attributes:
+      label: Doğrusu neydi? / What was right?
+      description: Beklediğin beceri ve kısaca nedeni
+    validations:
+      required: true
+  - type: textarea
+    id: rapor
+    attributes:
+      label: Durum özeti / Status report
+      description: "`python scripts/tara.py --rapor` çıktısının ilk satırları (adsızdır)"
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: gizlilik
+    attributes:
+      label: Gizlilik / Privacy
+      options:
+        - label: Kişisel bilgi yazmadım / No personal data included
+          required: true
