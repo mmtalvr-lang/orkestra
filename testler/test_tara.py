@@ -241,7 +241,7 @@ gec = GECICI / "gecici oturum"
 beceri(gec / ".claude/skills/kat-alani", "kat-alani", "# Hesap\nmahal", aciklama="Mimari kat planı ve kesit için mahal alanı")
 o, s1 = t("--tani", cwd=gec), t("--guncelle", "--sessiz", cwd=gec)
 bak("yanlış yerdeki beceri künyesi, önerilen alanı ve taşıma komutuyla geliyor", "YERSİZ|kat-alani" in o and "--yerlestir" in o and "Tasarim" in o, o)
-bak("açılış notu bakım dosyasının tam yolunu veriyor", (ORK / "bakim.md").as_posix() in s1, s1)
+bak("açılış notu bakım dosyasının tam yolunu veriyor", (ORK.resolve() / "bakim.md").as_posix() in s1, s1)
 yer = o.split('--yerlestir "')[1].split('"')[0] if "--yerlestir" in o else ""
 t("--yerlestir", yer, "tasarim", cwd=gec)
 bak("verilen komutla yerine kondu", (MIM / "skills/kat-alani/SKILL.md").is_file() and "Tanınmayan" not in t("--tani", cwd=gec))
