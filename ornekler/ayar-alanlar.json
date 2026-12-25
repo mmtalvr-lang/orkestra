@@ -1,0 +1,21 @@
+{
+  "calisma_koku": "~/Documents/Calisma",
+  "anahtar_dosyasi": "anahtarlar.env",
+  "kartlar": {
+    "genel": "genel",
+    "Tasarim": "tasarim",
+    "Sosyal-Medya": "sosyal-medya",
+    "Video": "video",
+    "Gorsel": "gorsel",
+    "Yazilim": "yazilim",
+    "Otomasyon": "otomasyon"
+  },
+  "alan_sozcukleri": {
+    "Tasarim": ["architect", "autocad", "dwg", "sketchup", "revit", "bim", "floor plan", "elevation", "cad", "building", "interior", "urban", "rhino", "ifc", "3d model", "mimar"],
+    "Sosyal-Medya": ["instagram", "carousel", "social media", "hashtag", "caption writing", "reel", "tiktok", "linkedin", "post", "influencer", "gönderi"],
+    "Video": ["youtube", "video", "subtitle", "transcri", "script", "remotion", "hyperframes", "animation", "motion graphics", "podcast", "voiceover", "shorts", "ffmpeg", "timeline", "senaryo"],
+    "Gorsel": ["image generation", "generate image", "text-to-image", "image prompt", "midjourney", "stable diffusion", "flux", "photo", "upscal", "inpaint", "3d render", "archviz", "comfyui", "ai image", "ai video", "görsel"],
+    "Yazilim": ["website", "web", "frontend", "react", "next.js", "css", "code", "codebase", "api", "app", "test", "debug", "git", "pull request", "database", "deploy", "ui", "refactor", "software", "engineering", "implementation"],
+    "Otomasyon": ["automat", "workflow", "n8n", "zapier", "whatsapp", "telegram", "cron", "schedul", "webhook", "bot", "plugin", "hook", "mcp", "agent sdk"]
+  }
+}
