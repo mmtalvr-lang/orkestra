@@ -1,0 +1,10 @@
+# Sana özel olanlar: hiçbir zaman depoya girmez
+ayar.json
+durum.json
+durum.kilit
+hatalar.log
+kartlar/*
+!kartlar/.gitkeep
+*.env
+__pycache__/
+*.tmp
