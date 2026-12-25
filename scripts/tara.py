@@ -670,7 +670,8 @@ def hedef_hazirla(klasor, alan_adi, ad=None):
         return None, "Alan bulunamadı. Alanlar: " + ", ".join(KARTLAR.values())
     if not (klasor / "SKILL.md").is_file():
         return None, f"{kisalt(klasor)} içinde SKILL.md yok"
-    if os.path.normcase(os.path.realpath(klasor)) != os.path.normcase(os.path.abspath(klasor)):
+    # Yalnız klasörün kendisi bağlantı mı: üst yol kısaltılmış (RUNNER~1) ya da bağlantılı (/var) olabilir.
+    if os.path.normcase(os.path.realpath(klasor)) != os.path.normcase(os.path.join(os.path.realpath(klasor.parent), klasor.name)):
         return None, f"{kisalt(klasor)} bir bağlantı (symlink); asıl yeri {kisalt(klasor.resolve())}. Taşımak yerine asıl klasörü --kur ile kopyala"
     hedef = alan_klasoru(alan) / "skills" / (ad or klasor.name)
     if hedef.exists():
@@ -789,7 +790,7 @@ def ara(beceriler, kelimeler):
 def hata_yaz(e, komut):
     """Yalnızca bu bilgisayara yazar. Hata metni dosya yolu içerebileceği için alınmaz; tür ve satır yeter."""
     yer = " < ".join(f"{Path(s.filename).name}:{s.lineno}" for s in reversed(traceback.extract_tb(e.__traceback__))
-                     if Path(s.filename).parent == Path(__file__).resolve().parent)
+                     if Path(s.filename).name in ("tara.py", "kunye.py"))
     komut = komut if komut in KOMUTLAR else "?"
     try:
         onceki = metin_oku(HATALAR).splitlines()[-19:] if HATALAR.is_file() else []
