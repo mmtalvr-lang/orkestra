@@ -1,0 +1,21 @@
+# Elle başlatılır: GitHub çoğu zaman boş Mac ayıramıyor ve iptal, ana testi kırmızı gösteriyor.
+name: mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python testler/test_tara.py
